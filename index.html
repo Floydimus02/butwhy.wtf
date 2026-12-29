@@ -114,6 +114,21 @@
         color: #1a1a1a;
       }
 
+      /* The listening moon: 24x24 pixel art, scaled with the name */
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .brand img {
+        width: 3rem;
+        height: 3rem;
+        position: relative;
+        top: -0.3rem;
+        image-rendering: pixelated;
+      }
+
       .sub-header {
         font-size: 0.85em;
         color: #222; 
@@ -455,7 +470,7 @@
 
       /* GitHub evidence: heat map and ledger (written nightly by scripts/gh-stats.mjs) */
 
-      .gh { margin: 2.4em 0 0; padding-top: 1.4em; border-top: 1px solid #ccc; }
+      .gh { margin: 1.4em 0 0; padding-top: 1.4em; border-top: 1px solid #ccc; }
       .ledger-more { margin-top: 0.9em; }
       .gh-lede { margin: 0 0 0.8em; }
       dl.ledger { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: 1.2em; row-gap: 0.3em; margin: 1em 0 0; align-items: baseline; }
@@ -496,7 +511,14 @@
   <body>
     <div class="container">
       <header>
-        <h1>FLOYDIMUS</h1><span class="sub-header">son // husband // audiophile // foss evangelist </span>
+        <div class="brand">
+          <h1>FLOYDIMUS</h1>
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/asset/moon-still.png" />
+            <img src="/asset/moon.gif" alt="" width="24" height="24" />
+          </picture>
+        </div>
+        <span class="sub-header">son // husband // audiophile // foss evangelist </span>
         <nav id="main-nav"><a onclick="showTab('about')" id="nav-about" class="active">About</a><a onclick="showTab('now')" id="nav-now">Now</a><a onclick="showTab('lab')" id="nav-lab">Lab</a><a onclick="showTab('questions?')" id="nav-questions?">Questions?</a><a onclick="showTab('contact')" id="nav-contact">Contact</a></nav>
       </header>
       <main>
