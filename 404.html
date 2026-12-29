@@ -13,36 +13,71 @@
 
     <title>404 — This page has comfortably gone numb.</title>
     <link rel="icon" href="/asset/favicon.png" />
+    <link rel="preload" href="/asset/cm-font.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Runs before first paint, so the text size never flickers.
+      (function () {
+        var root = document.documentElement;
+
+        // Text size: some in-app browsers enlarge text but not the layout.
+        // Measure that factor on a 100px probe and divide it out in the CSS.
+        var probe = document.createElement('span');
+        probe.textContent = 'There is no dark side of the moon';
+        probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:100px sans-serif';
+        root.appendChild(probe);
+        var scale = parseFloat(getComputedStyle(probe).fontSize) / 100;
+        if (Math.abs(scale - 1) < 0.03) {
+          var pen = document.createElement('canvas').getContext('2d');
+          if (pen) {
+            pen.font = '100px sans-serif';
+            scale = probe.getBoundingClientRect().width / pen.measureText(probe.textContent).width;
+          }
+        }
+        root.removeChild(probe);
+        if (scale > 0.5 && scale < 4 && Math.abs(scale - 1) >= 0.03) root.style.setProperty('--text-scale', scale);
+      })();
+    </script>
     <style>
+      :root {
+        --text-scale: 1;
+        color-scheme: only light;
+      }
+
+      /* Cutive Mono, self-hosted */
       @font-face {
         font-display: swap;
         font-family: 'Cutive Mono';
         font-style: normal;
         font-weight: 400;
-        src: url('asset/cm-font.woff2') format('woff2');
+        src: url('/asset/cm-font.woff2') format('woff2');
       }
 
       html,
       body {
         height: 100%;
-        font-size: 16px;
+      }
+
+      html {
+        font-size: calc(16px / var(--text-scale));
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
       }
 
       body {
         font-family: "Cutive Mono", "Courier New", Courier, monospace;
         line-height: 1.6;
+        -webkit-text-stroke: 0.022em; /* Cutive Mono is very light, so thicken its strokes slightly */
         color: #000000;
         background-color: #ffffff;
         margin: 0;
         display: flex;
         flex-direction: column;
-        -webkit-text-size-adjust: 100%;
       }
 
       .container {
         max-width: 720px;
         margin: 0 auto;
-        padding: 40px 20px 0 20px;
+        padding: 2.5rem 1.25rem 0;
         flex: 1 0 auto;
         width: 100%;
         box-sizing: border-box;
@@ -148,12 +183,13 @@
       }
 
       @media (max-width: 600px) {
-        html, body {
-          font-size: 15px;
+        /* Phones: text is a fixed share of the screen, so display-size and page-zoom settings cancel out. */
+        html {
+          font-size: calc(min(4vw, 17.6px) / var(--text-scale));
         }
 
         .container {
-          padding: 30px 20px 0 20px;
+          padding: 2rem 1.25rem 0;
         }
 
         .error-code {
@@ -178,7 +214,7 @@
     </div>
     <footer>
       <p>Copyleft <span class="copyleft">&copy;</span> <span id="year-display">MMXXVI</span> Floydimus.</p>
-      <p>Best viewed <i>without</i> Internet Explorer.</p>
+      
     </footer>
     <script>
       (function () {

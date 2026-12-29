@@ -111,14 +111,14 @@ function render(d) {
 
   const ledger = [
     ["Contributions", fmt(d.total), "commits, pull requests, issues, reviews"],
-    ["Repositories", d.repos, "own, none forked"],
+    ["Repositories", d.repos, "free to fork"],
     ["Stars", d.stars, "given by strangers"],
     ["Forks", d.forks, "taken home by others"],
     ["Starred", d.starred, "repositories admired from afar"],
     ["Followers", d.followers, "fellow observers"],
     ...(d.achievements ? [["Achievements", d.achievements, "earned on GitHub"]] : []),
     ["Longest streak", streak, "days without a day off"],
-    ["Experimenting in the lab since", "MMVI", "and still curious"],
+    ["Experimenting in the lab since", "2006", "and still curious"],
   ].map(([a, b, c]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd><dd class="n">${esc(c)}</dd>`).join("");
 
   return `          <div class="gh" id="foss-evidence">
